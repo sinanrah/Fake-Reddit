@@ -637,3 +637,259 @@ background-color: #FF4500;
   overflow-wrap: break-word;
   max-width: 100%;
 }
+
+/* Welcome Page styles */
+.welcome-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.welcome-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.welcome-header h1 {
+  color: #ff4500;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.welcome-header p {
+  color: #555;
+  font-size: 1.1rem;
+}
+
+.welcome-options {
+  width: 100%;
+  max-width: 500px;
+}
+
+.welcome-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.welcome-button {
+  padding: 15px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.register-button {
+  background-color: #ff4500;
+  color: white;
+}
+
+.register-button:hover {
+  background-color: #e03d00;
+}
+
+.login-button {
+  background-color: #0079d3;
+  color: white;
+}
+
+.login-button:hover {
+  background-color: #0067b3;
+}
+
+.guest-button {
+  background-color: #edeff1;
+  color: #1c1c1c;
+}
+
+.guest-button:hover {
+  background-color: #dadada;
+}
+
+.form-container {
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+}
+
+.form-container h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #1c1c1c;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.error-message {
+  padding: 10px;
+  background-color: rgba(255, 0, 0, 0.1);
+  color: #d32f2f;
+  border-radius: 4px;
+  margin-bottom: 15px;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.submit-button {
+  flex: 1;
+  padding: 12px;
+  background-color: #ff4500;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit-button:hover {
+  background-color: #e03d00;
+}
+
+.back-button {
+  padding: 12px 20px;
+  background-color: #edeff1;
+  color: #1c1c1c;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.back-button:hover {
+  background-color: #dadada;
+}
+
+/* Banner styles for user profile and logout */
+.banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-profile-btn {
+  background-color: #1a1a1b;
+  color: white;
+  border: 1px solid #343536;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.user-profile-btn:hover {
+  background-color: #2d2d2e;
+}
+
+.logout-btn {
+  background-color: transparent;
+  color: #ff4500;
+  border: 1px solid #ff4500;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: rgba(255, 69, 0, 0.1);
+}
+
+.guest-indicator {
+  color: #a5a5a5;
+  font-size: 14px;
+  margin-right: 10px;
+}
+
+/* Banner user controls */
+.banner-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-profile-btn {
+  background-color: #1a1a1b;
+  color: white;
+  border: 1px solid #343536;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.user-profile-btn:hover {
+  background-color: #2d2d2e;
+}
+
+.logout-btn {
+  background-color: transparent;
+  color: #ff4500;
+  border: 1px solid #ff4500;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: rgba(255, 69, 0, 0.1);
+}
+
+.guest-indicator {
+  color: #a5a5a5;
+  font-size: 14px;
+  margin-right: 10px;
+}
+
+/* Styles for disabled create post button */
+.create-post-btn.disabled {
+  background-color: #ccc;
+  color: #666;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.create-post-btn.disabled:hover {
+  background-color: #ccc; /* Prevent color change on hover */
+}
