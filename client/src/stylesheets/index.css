@@ -1,13 +1,639 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Add CSS stylesheet */
+.header { /* These are just the default CSS properties for h1 header tags */
+  display: block;
+  font-size: 2em;
+  margin-top: 0.67em;
+  margin-bottom: 0.67em;
+  margin-left: 0;
+  margin-right: 0;
+  font-weight: bold;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+
+.top-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  padding: 10px 20px;
+  border-bottom: 1px solid black;
+}
+
+.name {
+  color: #FF4500; 
+  font-size: 35px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.name:visited, 
+.name:hover, 
+.name:active {      
+  color: #FF4500;
+  text-decoration: none;;
+}
+
+.search-box {
+  flex-grow: 1;
+  max-width: 400px;
+  padding: 8px 15px;
+  border: 2px solid black;
+  border-radius: 25px;
+  outline: none;
+  font-size: 16px;
+}
+
+.create-post-btn {
+  background-color: grey;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 16px;
+}
+
+.create-post-btn:hover,
+.create-post-btn:focus {
+  background-color: #FF4500;
+}
+
+
+
+
+.nav-bar h2 {
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 5px; 
+}
+
+.nav-home {
+margin-bottom: 10px;
+}
+
+.home-link {
+display: block;
+background-color: lightgrey;
+color: black;
+text-decoration: none;
+padding: 10px;
+transition: background-color 0.3s ease;
+}
+
+.home-link:hover {
+background-color: #FF4500;
+}
+
+.home-link-active {
+  background-color: #FF4500;    /* keep highlighted when active */
+}
+
+.home-divider {
+border-bottom: 1px solid black;
+margin: 10px 0;
+}
+
+.create-community-btn {
+background-color: grey;
+color: white;
+padding: 10px;
+border: none;
+width: 100%;
+cursor: pointer;
+margin: 10px 0;
+transition: background-color 0.3s ease;
+}
+
+.create-community-btn:hover {
+background-color: #FF4500;
+}
+
+.create-community-btn-active {
+  background-color: #FF4500;      /* keep highlighted when active */
+}
+
+.community-list {
+list-style-type: none;
+padding: 0;
+margin-top: 10px;
+}
+
+.community-link {
+display: block;
+color: black;
+text-decoration: none;
+padding: 5px 0;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+transition: background-color 0.3s ease;
+max-width: 100%;
+}
+
+.community-link:hover {
+background-color: #FF4500;
+}
+
+.community-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 70%;
+}
+
+.community-title {
+  font-size: 28px;
+  font-weight: bold;
+  color: #FF4500;
+  margin-bottom: -10px;
+  word-wrap: break-word;
+  overflow-wrap: break-word; /* ensures long content doesn't wrap the navbar */ 
+  max-width: 100%;
+
+}
+
+.community-description {
+  font-size: 20px;
+  font-weight: bold;
+  color: black;
+  margin-bottom: -5px;
+}
+
+.community-meta {
+  font-size: 16px;
+  color: black;
+  margin-bottom: -5px;
+}
+
+.community-list {
+  list-style-type: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.community-link {
+  display: block;
+  color: black;
+  text-decoration: none;
+  padding: 5px 0;
+}
+
+.community-link-active {
+  background-color: #FF4500;
+  color: black;           /* keep highlighted when active */
+}
+
+/* .community-link:hover {
+  color: #FF4500;
+} */
+
+/* fix for content scrolling past top header when window is smaller / page is zoomed / too much content */
+
+
+.content {
+  flex: 1; /* fill the rest of the space next to the nav bar */
+  padding-left : 10px;
+  height: calc(100vh - 60px); /* assuming your header is 60px */
+  overflow-y: visible;
+  box-sizing: border-box;
+  padding: 20px;
+  width: calc(100% - 270px);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+
+.posts-wrapper {
+    width: 100%;
+    padding: 0;
+    margin: 0 auto;
+}
+  
+.top-banner {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #ffffff;
+}
+
+.nav-bar {
+  position: fixed;
+  top: 60px; 
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  position: fixed;
+  top: 60px;
+  height: calc(100vh - 60px); /* ensures navbar doesn't get covered */
+  overflow-y: auto;
+  z-index: 10;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+
+}
+.posts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid black;
+  padding-bottom: 10px;
+  margin-bottom: 30px;
+  flex-direction: row;
+  width: 100%;
+}
+
+.posts-title {
+  font-size: 35px;
+  font-weight: bold;
+  color: #FF4500;
+}
+
+.post {
+  background-color: white;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  text-decoration: none;
+  color: black;
+  transition: background-color 0.2s ease;
+}
+
+
+.post:hover {
+  background-color: #f8f8f8;
+}
+
+.post-meta {
+  font-size: 12px;
+  color: grey;
+  margin-bottom: 5px;
+}
+
+.post-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #FF4500;
+  margin-bottom: 5px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;    /* ensures long content doesn't wrap the navbar */ 
+  max-width: 100%;
+}
+
+.post-flair {
+  font-size: 12px;
+  color: grey;
+  margin-bottom: 5px;
+}
+
+.post-preview {
+  font-size: 16px;
+  color: black;
+}
+
+.post-info {
+  font-size: 12px;
+  color: grey;
+  display: flex;
+  gap: 10px;
+}
+
+.post-divider {
+  border: none;
+  border-top: 1px dotted black;
+  margin: 10px 0;
+}
+
+.nav-bar {
+  width: 250px;
+  background-color: white;
+  padding: 10px;
+  border-right: 1px solid black;
+  overflow-y: auto;
+  float: left;
+  height: 100vh;
+  
+}
+
+
+.post-count {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+
+.post-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.sort-buttons {
+  display: flex;
+  margin-left: auto;
+  gap: 10px;
+}
+
+.sort-btn {
+  background-color: grey;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+  font-size: 16px;
+}
+
+.sort-btn:hover {
+  background-color: #FF4500;
+}
+
+
+
+/* Part 6 and on */
+/* Post Page Styles */
+.post-page {
+  background-color: white;
+  padding: 20px;
+  border-radius: 5px;
+  overflow: visible; /* no nested scroll */
+}
+
+.post-header {
+  margin-bottom: 20px;
+}
+
+.post-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #FF4500;
+  margin: 10px 0;
+}
+
+.post-content {
+  margin: 20px 0;
+  white-space: pre-line;
+  word-wrap: break-word;
+  overflow-wrap: break-word; /* ensures long content doesn't wrap the navbar */ 
+  max-width: 100%;
+
+}
+
+
+.comment-divider {
+  border-top: 1px solid black;
+  margin: 20px 0;
+}
+
+.comments-section {
+  margin-top: 10px;
+}
+
+.comment {
+  padding: 15px;
+  margin-bottom: 5px;
+  border-radius: 5px;
+  border-left: 2px solid #cacaca;
+}
+
+.comment-meta {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 3px;
+}
+
+.comment-content {
+  margin: 10px 0;
+}
+
+.reply-btn, .add-comment-btn {
+  background-color: grey;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 2px;
+}
+
+.reply-btn:hover, .add-comment-btn:hover {
+  background-color: #FF4500;
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.required {
+  color: red;
+}
+
+input[type="text"], textarea, select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.error-message {
+  color: red;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+#submit-post-btn, #create-community-btn, #submit-comment-btn {
+  background-color: grey;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 16px;
+}
+
+#submit-post-btn:hover, #create-community-btn:hover, #submit-comment-btn:hover {
+  background-color: #FF4500;
+}
+
+.new-post-page,
+.new-community-page {
+padding: 20px;
+max-width: 800px;
+margin: 0 auto;
+}
+
+.new-post-page h2,
+.new-community-page h2 {
+margin-bottom: 20px;
+color: #FF4500;
+}
+
+.form-group {
+margin-bottom: 20px;
+}
+
+.form-group label {
+display: block;
+font-weight: bold;
+margin-bottom: 5px;
+}
+
+.required {
+color: red;
+}
+
+input[type="text"],
+textarea,
+select {
+width: 100%;
+padding: 10px;
+border: 1px solid #ccc;
+border-radius: 4px;
+font-size: 16px;
+}
+
+textarea {
+min-height: 150px;
+resize: vertical;
+}
+
+.error-message {
+color: red;
+font-size: 14px;
+margin-top: 5px;
+}
+
+#submit-post-btn,
+#create-community-btn {
+background-color: grey;
+color: white;
+border: none;
+padding: 12px 20px;
+border-radius: 4px;
+font-size: 16px;
+cursor: pointer;
+transition: background-color 0.3s;
+}
+
+#submit-post-btn:hover,
+#create-community-btn:hover {
+background-color: #FF4500;
+}
+
+/* Post page styles */
+.post-page {
+padding: 20px;
+}
+
+.post-header {
+margin-bottom: 20px;
+}
+
+.post-community-timestamp {
+font-size: 14px;
+color: #666;
+}
+
+.post-author {
+font-size: 16px;
+margin: 10px 0;
+}
+
+.post-title {
+font-size: 24px;
+font-weight: bold;
+color: #FF4500;
+margin: 10px 0;
+}
+
+.post-content {
+font-size: 16px;
+line-height: 1.5;
+margin: 20px 0;
+white-space: normal;
+word-wrap: break-word;
+overflow-wrap: break-word;
+}
+
+.post-info {
+font-size: 14px;
+color: #666;
+margin: 10px 0;
+}
+
+.comment-divider {
+margin: 20px 0;
+border-top: 1px solid #ccc;
+}
+
+.add-comment-btn {
+margin-top: 10px;
+}
+
+/* Comment styles */
+.comments-section {
+padding: 10px 0;
+}
+
+.comment {
+padding: 15px;
+margin-bottom: 15px;
+border-left: 3px solid #888;
+}
+
+.comment-meta {
+font-size: 14px;
+color: #888;
+margin-bottom: 8px;
+}
+
+.comment-content {
+font-size: 16px;
+line-height: 1.4;
+margin-bottom: 10px;
+}
+
+.reply-btn {
+background-color: grey;
+color: white;
+border: none;
+padding: 5px 10px;
+border-radius: 4px;
+font-size: 14px;
+cursor: pointer;
+transition: background-color 0.3s;
+}
+
+.reply-btn:hover {
+background-color: #FF4500;
+}
+
+.post-content, .comment-content, .community-description {
+  white-space: pre-line;  /* newline fix if there are newlines in new post, community,, don't know if this is necessary */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.community-title, .community-name {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
 }
