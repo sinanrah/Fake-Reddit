@@ -1,9 +1,8 @@
 import React from 'react';
-import axios from 'axios';
 import '../stylesheets/index.css';
 
-export function Banner({ setView, setSearchQuery, user, setUser }) {
-  // Handles searching
+export function Banner({ setView, setSearchQuery, user, handleLogout }) {
+  // handles searching
   const handleSearch = (e) => {
     if (e.key === 'Enter') {
       const query = e.target.value.trim();
@@ -14,58 +13,27 @@ export function Banner({ setView, setSearchQuery, user, setUser }) {
     }
   };
 
-  // Handle logout
-  const handleLogout = async () => {
-    try {
-      await axios.post('http://localhost:8000/api/auth/logout', {}, { withCredentials: true });
-      
-      // Clear user from localStorage
-      localStorage.removeItem('user');
-      
-      // Update user state
-      if (setUser) {
-        setUser(null);
-      }
-      
-      // Redirect to welcome page
-      setView('welcome');
-    } catch (error) {
-      console.error('Error logging out:', error);
-      alert('Failed to log out. Please try again.');
-    }
-  };
-
-  // Handle logo click - direct to welcome page when not logged in
-  const handleLogoClick = (e) => {
+  // handle welcome page navigation for guests
+  const handleWelcomePage = (e) => {
     e.preventDefault();
-    if (!user) {
-      // If guest user, go to welcome page when clicking the logo
-      setView('welcome');
-    } else {
-      // If logged in user, go to home page
-      setView('home');
-    }
+    setView('welcome');
   };
 
   return (
     <header className="top-banner">
-      {/* Home/Welcome button */}
-      <a 
-        href="#" 
-        className="name" 
-        onClick={handleLogoClick} // Use the new handler
-      >
+      {/* home button */}
+      <a href="#" className="name" onClick={(e) => { e.preventDefault(); setView('home'); }}>
         phreddit
       </a>
 
-      {/* Search bar */}
+      {/* search bar */}
       <input type="text" className="search-box" placeholder="Search Phreddit..." onKeyDown={handleSearch} />
 
       <div className="banner-right">
-        {/* User information and controls */}
+        {/* user info and controls */}
         {user ? (
           <div className="user-controls">
-            {/* User profile button */}
+            {/* user display name */}
             <button 
               className="user-profile-btn"
               onClick={() => setView('userProfile')}
@@ -73,7 +41,7 @@ export function Banner({ setView, setSearchQuery, user, setUser }) {
               {user.displayName}
             </button>
             
-            {/* Logout button */}
+            {/* logout button */}
             <button 
               className="logout-btn"
               onClick={handleLogout}
@@ -82,14 +50,24 @@ export function Banner({ setView, setSearchQuery, user, setUser }) {
             </button>
           </div>
         ) : (
-          /* Guest indicator if not logged in */
-          <span className="guest-indicator">Guest</span>
+          /* guest controls */
+          <div className="user-controls">
+            <span className="guest-indicator">Guest</span>
+            
+            {/* back to welcome button for guests */}
+            <button 
+              className="welcome-btn"
+              onClick={handleWelcomePage}
+            >
+              Back to Welcome
+            </button>
+          </div>
         )}
 
-        {/* Create post button */}
+        {/* create post button */}
         <button 
-          className={user ? "create-post-btn" : "create-post-btn disabled"}
-          onClick={() => user && setView('createPost')} // Only allow if user is logged in
+          className={`create-post-btn ${!user ? 'disabled' : ''}`} 
+          onClick={() => user && setView('createPost')}
         >
           Create Post
         </button>

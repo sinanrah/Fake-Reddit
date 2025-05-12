@@ -893,3 +893,71 @@ background-color: #FF4500;
 .create-post-btn.disabled:hover {
   background-color: #ccc; /* Prevent color change on hover */
 }
+
+/* styles for disabled buttons */
+.create-community-btn.disabled {
+  background-color: #ccc;
+  color: #666;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* styles for community sections */
+.community-section {
+  margin: 10px 0 5px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.community-section-title {
+  font-size: 14px;
+  color: #888;
+  margin: 0 0 5px 0;
+  padding: 0;
+}
+
+/* banner controls */
+.banner-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.welcome-btn {
+  background-color: transparent;
+  color: #0079d3;
+  border: 1px solid #0079d3;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.welcome-btn:hover {
+  background-color: rgba(0, 121, 211, 0.1);
+}
+/* post section styles */
+.posts-section {
+  margin-bottom: 30px;
+}
+
+.posts-section-title {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 15px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* style for votes display */
+.post-votes {
+font-size: 14px;
+color: #555;
+margin-bottom: 8px;
+}
