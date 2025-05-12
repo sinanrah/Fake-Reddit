@@ -114,6 +114,8 @@ export default function Phreddit() {
                   setView={setView}
                   setSelectedPost={setSelectedPost}
                   user={user} // Pass user to CommunityPage
+                  setCommunities={setCommunities}
+
                 />
               )}
 
