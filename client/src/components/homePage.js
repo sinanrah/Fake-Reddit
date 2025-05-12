@@ -110,7 +110,8 @@ export function HomePage({ posts, comments, communities, linkFlairs, setView, se
     
     // for vote count - adding this property to match the requirements
     // in a real app, this would come from the server
-    const voteCount = post.votes || 0;
+    const voteCount = post.voteCount ?? 0;
+
     
     return (
       <div

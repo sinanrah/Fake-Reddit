@@ -48,7 +48,8 @@ router.post('/register', async (req, res) => {
       lastName,
       email,
       displayName,
-      password: hashedPassword
+      password: hashedPassword,
+      reputation: 100,
     });
     
     await newUser.save();

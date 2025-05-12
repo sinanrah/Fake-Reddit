@@ -998,3 +998,9 @@ margin-bottom: 8px;
   background-color: #ccc;
   cursor: not-allowed;
 }
+
+.already-voted-msg {
+  font-style: italic;
+  color: gray;
+  margin-top: 0.5rem;
+}

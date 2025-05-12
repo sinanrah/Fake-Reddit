@@ -192,7 +192,7 @@ export function CommunityPage({ selectedCommunity, posts, comments, linkFlairs, 
           const commentCount = countTotalComments(post.commentIDs || []);
           const postID = post._id || post.postID;
           // for vote count - adding this property to match the requirements
-          const voteCount = post.votes || 0;
+          const voteCount = post.voteCount ?? 0;
           return (
             <div
               className="post"

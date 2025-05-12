@@ -22,7 +22,14 @@ export function Banner({ setView, setSearchQuery, user, handleLogout }) {
   return (
     <header className="top-banner">
       {/* home button */}
-      <a href="#" className="name" onClick={(e) => { e.preventDefault(); setView('home'); }}>
+      <a
+        href="#"
+        className="name"
+        onClick={(e) => {
+          e.preventDefault();
+          setView(user ? 'home' : 'welcome');
+        }}
+      >
         phreddit
       </a>
 

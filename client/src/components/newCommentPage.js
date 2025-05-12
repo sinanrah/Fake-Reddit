@@ -2,13 +2,11 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import '../stylesheets/index.css';
 
-export function NewCommentPage({ parentInfo, comments, setComments, posts, setPosts, setView, setSelectedPost }) {
+export function NewCommentPage({ parentInfo, comments, setComments, posts, setPosts, setView, setSelectedPost, user }) {
   const [content, setContent] = useState('');
-  const [username, setUsername] = useState('');
-  
   const [contentError, setContentError] = useState('');
-  const [usernameError, setUsernameError] = useState('');
-  
+  const [submitError, setSubmitError] = useState('');
+
   const validateHyperlinks = (text) => {
     const linkPattern = /\[(.*?)]\((.*?)\)/g;
     let match;
@@ -18,30 +16,29 @@ export function NewCommentPage({ parentInfo, comments, setComments, posts, setPo
     while ((match = linkPattern.exec(text)) !== null) {
       const linkText = match[1];
       const linkUrl = match[2];
-      
+
       if (!linkText.trim()) {
         isValid = false;
         errorMessage = 'Hyperlink text cannot be empty';
         break;
       }
-      
+
       if (!linkUrl.trim()) {
         isValid = false;
         errorMessage = 'Hyperlink URL cannot be empty';
         break;
       }
-      
+
       if (!(linkUrl.trim().startsWith('http://') || linkUrl.trim().startsWith('https://'))) {
         isValid = false;
         errorMessage = 'Hyperlink URL must start with http:// or https://';
         break;
       }
     }
-  
+
     return { isValid, errorMessage };
   };
-  
-  // state - update parent comment
+
   const updateParentComment = (parentId, newCommentId) => {
     const updatedComments = comments.map(comment => {
       if (comment._id === parentId) {
@@ -52,15 +49,15 @@ export function NewCommentPage({ parentInfo, comments, setComments, posts, setPo
       }
       return comment;
     });
-    
+
     setComments(updatedComments);
   };
 
   const handleSubmit = async () => {
     setContentError('');
-    setUsernameError('');
+    setSubmitError('');
     let isValid = true;
-    
+
     if (!content) {
       setContentError('Comment content is required');
       isValid = false;
@@ -74,26 +71,19 @@ export function NewCommentPage({ parentInfo, comments, setComments, posts, setPo
         isValid = false;
       }
     }
-    
-    if (!username) {
-      setUsernameError('Username is required');
-      isValid = false;
-    }
-  
+
     if (isValid) {
       try {
         const commentResponse = await axios.post('http://localhost:8000/api/comments', {
           content,
-          commentedBy: username,
           parentType: parentInfo.parentType,
-          parentID: parentInfo.parentID
+          parentID: parentInfo.parentID,
+          username: user.displayName
         });
-        
+
         const newComment = commentResponse.data;
-        
         setComments([...comments, newComment]);
-        
-        // direct
+
         if (parentInfo.parentType === 'post') {
           const post = posts.find(p => p._id === parentInfo.parentID);
           if (post) {
@@ -101,30 +91,27 @@ export function NewCommentPage({ parentInfo, comments, setComments, posts, setPo
               ...post,
               commentIDs: [...(post.commentIDs || []), newComment._id]
             };
-            
+
             setPosts(posts.map(p => p._id === post._id ? updatedPost : p));
             setSelectedPost(updatedPost);
             setView('post');
           }
-        } 
-        // reply
-        else if (parentInfo.parentType === 'comment') {
-          // Update parent comment
+        } else if (parentInfo.parentType === 'comment') {
           updateParentComment(parentInfo.parentID, newComment._id);
-          
+
           try {
             const postResponse = await axios.get(`http://localhost:8000/api/comments/post/${parentInfo.parentID}`);
             if (postResponse.data) {
               const post = postResponse.data;
-        
+
               const [commentsResponse, postsResponse] = await Promise.all([
                 axios.get('http://localhost:8000/api/comments'),
                 axios.get('http://localhost:8000/api/posts')
               ]);
-              
+
               setComments(commentsResponse.data);
               setPosts(postsResponse.data);
-              
+
               const updatedPost = postsResponse.data.find(p => p._id === post._id);
               if (updatedPost) {
                 setSelectedPost(updatedPost);
@@ -144,18 +131,17 @@ export function NewCommentPage({ parentInfo, comments, setComments, posts, setPo
         }
       } catch (error) {
         console.error('Error creating comment:', error);
-        setContentError('Failed to create comment. Please try again.');
+        setSubmitError('Failed to create comment. Please try again.');
       }
     }
   };
-  
+
   const isReply = parentInfo && parentInfo.parentType === 'comment';
 
   return (
     <div className="new-comment-page">
       <h2>Add a {isReply ? 'Reply' : 'Comment'}</h2>
-  
-      {/* Comment content input */}
+
       <div className="form-group">
         <label htmlFor="comment-content">
           Comment: <span className="required">*</span>
@@ -173,22 +159,16 @@ export function NewCommentPage({ parentInfo, comments, setComments, posts, setPo
         </div>
         {contentError && <div className="error-message">{contentError}</div>}
       </div>
-  
-      {/* Username input */}
-      <div className="form-group">
-        <label htmlFor="username">
-          Username: <span className="required">*</span>
-        </label>
-        <input
-          type="text"
-          id="username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-        />
-        {usernameError && <div className="error-message">{usernameError}</div>}
-      </div>
-    
-      {/* Submit button */}
+
+      {submitError && (
+        <div className="error-message">
+          <p>{submitError}</p>
+          <button onClick={() => setView('welcome')} className="back-button">
+            Back to Welcome Page
+          </button>
+        </div>
+      )}
+
       <button id="submit-comment-btn" onClick={handleSubmit}>
         Submit Comment
       </button>

@@ -2,20 +2,19 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import '../stylesheets/index.css';
 
-export function NewPostPage({ setView, communities, setPosts, posts, linkFlairs, setLinkFlairs }) {
+export function NewPostPage({ setView, communities, setPosts, posts, linkFlairs, setLinkFlairs, user }) {
   const [communityID, setCommunityID] = useState('');
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
-  const [username, setUsername] = useState('');
   const [selectedFlair, setSelectedFlair] = useState('');
   const [newFlair, setNewFlair] = useState('');
-  
+
   const [communityError, setCommunityError] = useState('');
   const [titleError, setTitleError] = useState('');
   const [contentError, setContentError] = useState('');
-  const [usernameError, setUsernameError] = useState('');
   const [flairError, setFlairError] = useState('');
-  
+  const [submitError, setSubmitError] = useState('');
+
   const validateHyperlinks = (text) => {
     const linkPattern = /\[(.*?)]\((.*?)\)/g;
     let match;
@@ -31,37 +30,37 @@ export function NewPostPage({ setView, communities, setPosts, posts, linkFlairs,
         errorMessage = 'Hyperlink text cannot be empty';
         break;
       }     
-      
+
       if (!linkUrl.trim()) {
         isValid = false;
         errorMessage = 'Hyperlink URL cannot be empty';
         break;
       }
-      
+
       if (!(linkUrl.trim().startsWith('http://') || linkUrl.trim().startsWith('https://'))) {
         isValid = false;
         errorMessage = 'Hyperlink URL must start with http:// or https://';
         break;
       }
     }
-  
+
     return { isValid, errorMessage };
   };
-  
+
   const handleSubmit = async () => {
     setCommunityError('');
     setTitleError('');
     setContentError('');
-    setUsernameError('');
     setFlairError('');
-  
+    setSubmitError('');
+
     let isValid = true;
-  
+
     if (!communityID) {
       setCommunityError('Community selection is required');
       isValid = false;
     }
-  
+
     if (!title) {
       setTitleError('Post title is required');
       isValid = false;
@@ -69,7 +68,7 @@ export function NewPostPage({ setView, communities, setPosts, posts, linkFlairs,
       setTitleError('Post title cannot exceed 100 characters');
       isValid = false;
     }
-  
+
     if (!content) {
       setContentError('Post content is required');
       isValid = false;
@@ -80,12 +79,7 @@ export function NewPostPage({ setView, communities, setPosts, posts, linkFlairs,
         isValid = false;
       }
     }
-    
-    if (!username) {
-      setUsernameError('Username is required');
-      isValid = false;
-    }
-  
+
     if (selectedFlair && newFlair) {
       setFlairError('Please select an existing flair OR create a new one, not both');
       isValid = false;
@@ -93,38 +87,33 @@ export function NewPostPage({ setView, communities, setPosts, posts, linkFlairs,
       setFlairError('New flair cannot exceed 30 characters');
       isValid = false;
     }
-    
+
     if (isValid) {
       try {
         let flairID = selectedFlair;
-        
-        // If the user is creating a new flair
+
         if (newFlair && !selectedFlair) {
           const flairResponse = await axios.post('http://localhost:8000/api/linkflairs', {
             content: newFlair
           });
-          
+
           flairID = flairResponse.data._id;
           setLinkFlairs([...linkFlairs, flairResponse.data]);
         }
-        
-        // Create the post
+
         const postResponse = await axios.post('http://localhost:8000/api/posts', {
           title,
           content,
-          postedBy: username,
           communityID,
-          linkFlairID: flairID || null
+          linkFlairID: flairID || null,
+          username: user.displayName
         });
-        
-        // Update local state with the new post
+
         setPosts([...posts, postResponse.data]);
-        
-        // Navigate back to the home page
         setView('home');
       } catch (error) {
-        console.error('Error creating post:', error);
-        setContentError('Failed to create post. Please try again.');
+        console.error('Error creating post:', error.response?.data || error.message);
+        setSubmitError(error.response?.data?.error || 'Failed to create post. Please try again.');
       }
     }
   };
@@ -132,8 +121,7 @@ export function NewPostPage({ setView, communities, setPosts, posts, linkFlairs,
   return (
     <div className="new-post-page">
       <h2>Create Post</h2>
-    
-      {/* Community selection */}
+
       <div className="form-group">
         <label htmlFor="post-community">
           Community: <span className="required">*</span>
@@ -144,7 +132,11 @@ export function NewPostPage({ setView, communities, setPosts, posts, linkFlairs,
           onChange={(e) => setCommunityID(e.target.value)}
         >
           <option value="">Select a community</option>
-          {communities.map(community => (
+          {[...communities].sort((a, b) => {
+            const aJoined = a.members?.includes(user.displayName) ? -1 : 1;
+            const bJoined = b.members?.includes(user.displayName) ? -1 : 1;
+            return aJoined - bJoined;
+          }).map(community => (
             <option key={community._id} value={community._id}>
               {community.name}
             </option>
@@ -152,8 +144,7 @@ export function NewPostPage({ setView, communities, setPosts, posts, linkFlairs,
         </select>
         {communityError && <div className="error-message">{communityError}</div>}
       </div>
-    
-      {/* Post title input */}
+
       <div className="form-group">
         <label htmlFor="post-title">
           Post Title: <span className="required">*</span>
@@ -167,8 +158,7 @@ export function NewPostPage({ setView, communities, setPosts, posts, linkFlairs,
         />
         {titleError && <div className="error-message">{titleError}</div>}
       </div>
-    
-      {/* Link flair selection */}
+
       <div className="form-group">
         <label htmlFor="post-flair-select">Link Flair (optional):</label>
         <select
@@ -183,9 +173,9 @@ export function NewPostPage({ setView, communities, setPosts, posts, linkFlairs,
             </option>
           ))}
         </select>
-      
+
         <p>OR</p>
-      
+
         <label htmlFor="post-flair-new">Create New Flair (optional):</label>
         <input
           type="text"
@@ -196,8 +186,7 @@ export function NewPostPage({ setView, communities, setPosts, posts, linkFlairs,
         />
         {flairError && <div className="error-message">{flairError}</div>}
       </div>
-    
-      {/* Post content input */}
+
       <div className="form-group">
         <label htmlFor="post-content">
           Post Content: <span className="required">*</span>
@@ -214,22 +203,16 @@ export function NewPostPage({ setView, communities, setPosts, posts, linkFlairs,
         </div>
         {contentError && <div className="error-message">{contentError}</div>}
       </div>
-    
-      {/* Username input */}
-      <div className="form-group">
-        <label htmlFor="post-username">
-          Username: <span className="required">*</span>
-        </label>
-        <input
-          type="text"
-          id="post-username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-        />
-        {usernameError && <div className="error-message">{usernameError}</div>}
-      </div>
-    
-      {/* Submit button */}
+
+      {submitError && (
+        <div className="error-message">
+          <p>{submitError}</p>
+          <button onClick={() => setView('welcome')} className="back-button">
+            Back to Welcome Page
+          </button>
+        </div>
+      )}
+
       <button id="submit-post-btn" onClick={handleSubmit}>
         Submit Post
       </button>

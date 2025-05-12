@@ -7,12 +7,24 @@ Add design docs in *images/*
 Clearly explain the steps required to install and configure necessary packages,
 for both the server and the client, and the sequence of steps required to get
 your application running.
-
-
+- 1. Make sure the following are installed: Node.js, MongoDB, and Git!
+- 2. Clone the repository: git clone https://github.com/your-username/phreddit.git
+- 3. Once you cloned, we now install the dependencies.
+- 3a. For backend (Express + MongoDB) you want to run "cd server" and then "npm install" after
+- 3b. For frontend (React) you want to run "cd client" and then "npm install" after
+- 4. Now in a command prompt/terminal, run "mongod" to ensure MongoDB is running on the default port (mongodb://127.0.0.1:27017)
+- 5. Now we will create admin user (ONLY HAVE TO DO THIS THE FIRST TIME): node init.js admin@example.com AdminUser yourSecurePassword
+- 6. Now to run the application, for the backend server (runs on http://localhost:8000): "cd server" and then "npm start"
+- 7. Now to run the application, for the frontend server (runs on http://localhost:3000): "cd client" and then "npm start"
+- 8. Finally, to access the app, open any browser and go to: http://localhost:3000 and you should be directed to the welcome page!
 In the sections below, list and describe each contribution briefly.
 
 ## Team Member 1 Contribution
-<Team Member 1 Name>
+### Sinan Rahman
+- 
 
-## Team Member 2 Contribution
-<Team Member 2 Name>
+
+## Team Member 2 contribution
+### Adriel Velasquez
+- Implemented secure password storage using bcrypt for hashing and verifying passwords in the database.
+- Implemented cases 1-5 and cases 11-17

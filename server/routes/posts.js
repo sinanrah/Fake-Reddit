@@ -1,6 +1,7 @@
 const express = require('express');
 const Post = require('../models/posts');
 const Community = require('../models/communities');
+const User = require('../models/users');
 
 const router = express.Router();
 
@@ -20,10 +21,12 @@ router.post('/', async (req, res) => {
     const {
       title,
       content,
-      postedBy,
       communityID,
-      linkFlairID
+      linkFlairID,
+      username
     } = req.body;
+
+    const postedBy = req.session?.displayName || username;
 
     if (!title || !content || !postedBy || !communityID) {
       return res.status(400).json({ error: 'Missing required fields' });
@@ -37,10 +40,11 @@ router.post('/', async (req, res) => {
       linkFlairID: linkFlairID || null,
       postedDate: new Date(),
       commentIDs: [],
-      views: 0
+      views: 0,
+      voteCount: 0,
+      votedBy: []
     });
 
-    // update the community to include this post ID
     await Community.findByIdAndUpdate(
       communityID,
       { $push: { postIDs: newPost._id } }
@@ -70,6 +74,56 @@ router.put('/:id/increment-view', async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Failed to increment view count' });
+  }
+});
+
+// PUT /api/posts/:id/vote - vote on a post
+router.put('/:id/vote', async (req, res) => {
+  const { voter, type } = req.body; // 'upvote' or 'downvote'
+
+  if (!voter || !['upvote', 'downvote'].includes(type)) {
+    return res.status(400).json({ error: 'Invalid request' });
+  }
+
+  try {
+    const post = await Post.findById(req.params.id);
+    if (!post) return res.status(404).json({ error: 'Post not found' });
+
+    if (post.votedBy.includes(voter)) {
+      return res.status(403).json({ error: 'You have already voted on this post' });
+    }
+
+    const poster = await User.findOne({ displayName: post.postedBy });
+    const voterUser = await User.findOne({ displayName: voter });
+
+    if (!voterUser || voterUser.reputation < 50) {
+      return res.status(403).json({ error: 'Not allowed to vote (reputation too low or user not found)' });
+    }
+
+    let voteChange = 0;
+    let repChange = 0;
+
+    if (type === 'upvote') {
+      voteChange = 1;
+      repChange = 5;
+    } else if (type === 'downvote') {
+      voteChange = -1;
+      repChange = -10;
+    }
+
+    post.voteCount += voteChange;
+    post.votedBy.push(voter);
+    await post.save();
+
+    if (poster) {
+      poster.reputation += repChange;
+      await poster.save();
+    }
+
+    res.json({ message: 'Vote recorded', voteCount: post.voteCount });
+  } catch (err) {
+    console.error('Error processing vote:', err);
+    res.status(500).json({ error: 'Failed to process vote' });
   }
 });
 

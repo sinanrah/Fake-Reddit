@@ -8,7 +8,9 @@ const PostSchema = new mongoose.Schema({
   postedDate: { type: Date, default: Date.now },
   commentIDs: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Comment' }],
   views: { type: Number, default: 0 },
-  communityID: { type: mongoose.Schema.Types.ObjectId, ref: 'Community' }
+  communityID: { type: mongoose.Schema.Types.ObjectId, ref: 'Community' },
+  voteCount: { type: Number, default: 0 },
+  votedBy: { type: [String], default: [] }
 });
 
 /* returns posts/_id */
