@@ -21,7 +21,7 @@ In the sections below, list and describe each contribution briefly.
 
 ## Team Member 1 Contribution
 ### Sinan Rahman
-- 
+- 6-10, 18-19, UML
 
 
 ## Team Member 2 contribution
