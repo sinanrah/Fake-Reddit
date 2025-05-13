@@ -44,21 +44,23 @@ export function PostPage({ selectedPost, comments, communities, linkFlairs, setV
   }, [user, selectedPost]);
 
   const handleVote = async (type) => {
-    try {
-      await axios.put(`http://localhost:8000/api/posts/${selectedPost._id}/vote`, {
-        voter: user.displayName,
-        type
-      });
+  try {
+    const response = await axios.put(`http://localhost:8000/api/posts/${selectedPost._id}/vote`, {
+      voter: user.displayName,
+      type
+    });
+    
+    setVoteCount(response.data.voteCount);
+    setHasVoted(true);
+    
+    selectedPost.voteCount = response.data.voteCount;
+    selectedPost.votedBy = response.data.votedBy;
+  } catch (err) {
+    console.error("Voting error:", err.response?.data || err.message);
+    setVoteError(err.response?.data?.error || 'Voting failed. Please try again later.');
+  }
+};
 
-      const updatedPost = await axios.get(`http://localhost:8000/api/posts/${selectedPost._id}`);
-      setVoteCount(updatedPost.data.voteCount);
-      setHasVoted(true);
-      selectedPost.votedBy = updatedPost.data.votedBy;
-    } catch (err) {
-      console.error("Voting error:", err.response?.data || err.message);
-      setVoteError(err.response?.data?.error || 'Voting failed. Please try again later.');
-    }
-  };
 
   const handleCommentVote = async (commentId, type) => {
     try {

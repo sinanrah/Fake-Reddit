@@ -12,6 +12,7 @@ import { PostPage } from './postPage.js';
 import { NewPostPage } from './newPostPage.js';
 import { NewCommentPage } from './newCommentPage.js';
 import { WelcomePage } from './WelcomePage.js';
+import { UserProfilePage } from './userProfilePage.js';
 
 import '../stylesheets/index.css';
 
@@ -175,6 +176,21 @@ export default function Phreddit() {
                   setView={setView}
                   setSelectedPost={setSelectedPost}
                   user={user} // Pass user to NewCommentPage
+                />
+              )}
+
+              {view === 'userProfile' && user && (
+                <UserProfilePage
+                  user={user}
+                  communities={communities}
+                  setCommunities={setCommunities}
+                  posts={posts}
+                  setPosts={setPosts}
+                  comments={comments}
+                  setComments={setComments}
+                  setView={setView}
+                  setSelectedCommunity={setSelectedCommunity}
+                  setSelectedPost={setSelectedPost}
                 />
               )}
             </main>
