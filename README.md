@@ -17,6 +17,10 @@ your application running.
 - 6. Now to run the application, for the backend server (runs on http://localhost:8000): "cd server" and then "npm start"
 - 7. Now to run the application, for the frontend server (runs on http://localhost:3000): "cd client" and then "npm start"
 - 8. Finally, to access the app, open any browser and go to: http://localhost:3000 and you should be directed to the welcome page!
+- 9. To run the unit tests, there is a MongoDB and Express test.
+- 9a. Before running the unit tests, you need to do "cd server" and put "npm install --save-dev jest supertest mongoose"
+- 9b. You also need to do "cd client" and put "npm install --save-dev @testing-library/react @testing-library/jest-dom"
+- 10. After you installed, you can now run the test by doing "cd server" and "npm test"
 In the sections below, list and describe each contribution briefly.
 
 ## Team Member 1 Contribution
